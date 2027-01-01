@@ -1,0 +1,386 @@
+/* Phase 4: Company Timeline, Data Health Centre, Filing Ledger & Inspector Drawer */
+@layer components {
+  /* Editorial Company Timeline */
+  .timeline-list {
+    position: relative;
+    display: grid;
+    gap: var(--space-4);
+    padding-inline-start: 1.5rem;
+  }
+
+  .timeline-list::before {
+    content: '';
+    position: absolute;
+    inset-block: 0.5rem;
+    inset-inline-start: 0.4375rem;
+    inline-size: 2px;
+    background-color: var(--border-subtle);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface-muted);
+    display: grid;
+    gap: var(--space-2);
+    min-inline-size: 0;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 1.15rem;
+    inset-inline-start: -1.3125rem;
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    border-radius: 50%;
+    background-color: var(--accent-primary);
+    border: 2px solid var(--bg-surface);
+    box-shadow: 0 0 0 1px var(--accent-primary);
+  }
+
+  .timeline-item--anomaly {
+    border-color: var(--status-high-border);
+    background-color: #fffbfa;
+  }
+
+  .timeline-item--anomaly::before {
+    background-color: var(--status-high-fg);
+    box-shadow: 0 0 0 1px var(--status-high-fg);
+  }
+
+  .timeline-item--duplicate,
+  .timeline-item--superseded {
+    background-color: var(--palette-paper-50);
+    border-style: dashed;
+  }
+
+  .timeline-item--duplicate::before,
+  .timeline-item--superseded::before {
+    background-color: var(--text-muted);
+    box-shadow: 0 0 0 1px var(--text-muted);
+  }
+
+  .timeline-item-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .timeline-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .timeline-date {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--accent-primary);
+  }
+
+  .timeline-event-title {
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .timeline-summary {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .timeline-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .timeline-expanded-box {
+    margin-block-start: var(--space-2);
+    padding-block-start: var(--space-3);
+    border-block-start: 1px solid var(--border-subtle);
+    display: grid;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+
+  /* Data Health Centre */
+  .severity-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: var(--space-3);
+  }
+
+  .severity-tile {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface-muted);
+    display: grid;
+    gap: var(--space-1);
+    text-align: start;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .severity-tile[aria-pressed='true'] {
+    border-color: var(--accent-primary);
+    background-color: var(--accent-primary-soft);
+  }
+
+  .severity-tile-count {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface-muted);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .filter-field {
+    display: grid;
+    gap: var(--space-1);
+    min-inline-size: min(100%, 11.5rem);
+    flex: 1 1 11.5rem;
+  }
+
+  .filter-field--search {
+    flex: 2 1 16rem;
+  }
+
+  .filter-label {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .filter-input,
+  .filter-select {
+    min-block-size: 2.375rem;
+    padding: 0.4rem 0.65rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-surface);
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+  }
+
+  .issue-card-list {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .issue-card {
+    padding: var(--space-5);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    border-inline-start-width: 4px;
+    background-color: var(--bg-surface);
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .issue-card--high {
+    border-inline-start-color: var(--status-high-fg);
+  }
+
+  .issue-card--medium {
+    border-inline-start-color: var(--status-medium-fg);
+  }
+
+  .issue-card--low {
+    border-inline-start-color: var(--text-muted);
+  }
+
+  .issue-card--info {
+    border-inline-start-color: var(--status-info-fg);
+  }
+
+  .issue-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-surface-muted);
+    border: 1px solid var(--border-subtle);
+    font-size: var(--text-xs);
+  }
+
+  .issue-detail-block {
+    display: grid;
+    gap: 0.25rem;
+    align-content: start;
+  }
+
+  .issue-detail-label {
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-size: 0.6875rem;
+  }
+
+  .filing-link-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid #c5d6e8;
+    background-color: var(--accent-primary-soft);
+    color: var(--accent-primary);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+  }
+
+  .filing-link-chip:hover {
+    background-color: var(--accent-primary);
+    color: var(--text-on-dark);
+  }
+
+  /* Filing Ledger Table */
+  .ledger-row {
+    transition: background-color 120ms ease;
+  }
+
+  .ledger-row:hover {
+    background-color: var(--bg-surface-muted);
+  }
+
+  .ledger-row--selected {
+    background-color: var(--accent-primary-soft);
+  }
+
+  /* Accessible Native <dialog> Slide-Over Inspector Drawer */
+  dialog.inspector-drawer {
+    margin: 0;
+    margin-inline-start: auto;
+    padding: 0;
+    border: none;
+    border-inline-start: 1px solid var(--border-strong);
+    inline-size: min(40rem, 100vw);
+    max-inline-size: 100vw;
+    block-size: 100dvb;
+    max-block-size: 100dvb;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    box-shadow: -8px 0 32px rgb(17 24 32 / 0.16);
+    overflow: hidden;
+  }
+
+  dialog.inspector-drawer[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  dialog.inspector-drawer:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog.inspector-drawer::backdrop {
+    background-color: rgb(15 41 66 / 0.45);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .drawer-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-5) var(--space-6);
+    border-block-end: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface-muted);
+  }
+
+  .drawer-title {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .drawer-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: var(--space-5) var(--space-6) var(--space-8);
+    display: grid;
+    gap: var(--space-5);
+    align-content: start;
+  }
+
+  .drawer-section {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface-muted);
+  }
+
+  .drawer-section--warning {
+    background-color: var(--status-high-bg);
+    border-color: var(--status-high-border);
+  }
+
+  .drawer-section--simulation {
+    background-color: var(--epistemic-simulation-bg);
+    border-color: var(--epistemic-simulation-border);
+  }
+
+  .drawer-section-title {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+  }
+
+  .raw-json-pre {
+    margin: 0;
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    background-color: var(--palette-ink-950);
+    color: #e5e7eb;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    overflow-x: auto;
+  }
+
+  @media (max-width: 640px) {
+    .timeline-list {
+      padding-inline-start: 1.15rem;
+    }
+
+    .timeline-item::before {
+      inset-inline-start: -0.9625rem;
+    }
+
+    .drawer-header,
+    .drawer-body {
+      padding-inline: var(--space-4);
+    }
+
+    .issue-card {
+      padding: var(--space-4);
+    }
+  }
+}

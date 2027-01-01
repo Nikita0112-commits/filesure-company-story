@@ -1,0 +1,138 @@
+@layer tokens {
+  :root {
+    color-scheme: light;
+
+    /* Tier 1: Palette Primitives — Warm Archival Paper & Corporate Ink */
+    --palette-paper-50: #fcfbf8;
+    --palette-paper-100: #f7f6f2;
+    --palette-paper-200: #efece5;
+    --palette-paper-300: #e3dfd5;
+    --palette-white: #ffffff;
+
+    --palette-ink-950: #111820;
+    --palette-ink-800: #25303d;
+    --palette-ink-600: #4b5563;
+    --palette-ink-500: #5a6475;
+    --palette-ink-400: #8a94a6;
+
+    --palette-navy-900: #0f2942;
+    --palette-navy-700: #184268;
+    --palette-navy-100: #e8eff6;
+
+    --palette-green-800: #14532d;
+    --palette-green-700: #166534;
+    --palette-green-50: #ecfdf3;
+    --palette-green-200: #bbf7d0;
+
+    --palette-red-800: #991b1b;
+    --palette-red-700: #b42318;
+    --palette-red-50: #fef3f2;
+    --palette-red-200: #fecdca;
+
+    --palette-amber-800: #92400e;
+    --palette-amber-50: #fffbeb;
+    --palette-amber-200: #fde68a;
+
+    --palette-blue-800: #1e40af;
+    --palette-blue-50: #eff6ff;
+    --palette-blue-200: #bfdbfe;
+
+    --palette-violet-800: #5b21b6;
+    --palette-violet-50: #f5f3ff;
+    --palette-violet-200: #ddd6fe;
+
+    /* Tier 2: Semantic Surface & Text Tokens */
+    --bg-canvas: var(--palette-paper-100);
+    --bg-surface: var(--palette-white);
+    --bg-surface-muted: var(--palette-paper-50);
+    --bg-subtle: var(--palette-paper-200);
+    --bg-header-band: var(--palette-navy-900);
+
+    --text-primary: var(--palette-ink-950);
+    --text-secondary: var(--palette-ink-600);
+    --text-muted: var(--palette-ink-500);
+    --text-on-dark: #f8fafc;
+    --text-on-dark-muted: #cbd5e1;
+
+    --accent-primary: var(--palette-navy-700);
+    --accent-primary-soft: var(--palette-navy-100);
+
+    --border-subtle: #e4e0d8;
+    --border-strong: #ccc6ba;
+    --border-focus: var(--palette-navy-700);
+
+    /* Semantic Status & Epistemic Tokens */
+    --status-high-fg: var(--palette-red-700);
+    --status-high-bg: var(--palette-red-50);
+    --status-high-border: var(--palette-red-200);
+
+    --status-medium-fg: var(--palette-amber-800);
+    --status-medium-bg: var(--palette-amber-50);
+    --status-medium-border: var(--palette-amber-200);
+
+    --status-low-fg: var(--palette-ink-800);
+    --status-low-bg: var(--palette-paper-200);
+    --status-low-border: var(--palette-paper-300);
+
+    --status-info-fg: var(--palette-blue-800);
+    --status-info-bg: var(--palette-blue-50);
+    --status-info-border: var(--palette-blue-200);
+
+    --epistemic-fact-fg: var(--palette-green-800);
+    --epistemic-fact-bg: var(--palette-green-50);
+    --epistemic-fact-border: var(--palette-green-200);
+
+    --epistemic-metric-fg: var(--palette-navy-700);
+    --epistemic-metric-bg: var(--palette-navy-100);
+    --epistemic-metric-border: #c5d6e8;
+
+    --epistemic-anomaly-fg: var(--palette-red-800);
+    --epistemic-anomaly-bg: var(--palette-red-50);
+    --epistemic-anomaly-border: var(--palette-red-200);
+
+    --epistemic-simulation-fg: var(--palette-violet-800);
+    --epistemic-simulation-bg: var(--palette-violet-50);
+    --epistemic-simulation-border: var(--palette-violet-200);
+
+    /* Typography */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+      'Helvetica Neue', Arial, sans-serif;
+    --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+    --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, SFMono-Regular, Menlo,
+      Consolas, monospace;
+
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.375rem;
+    --text-2xl: clamp(1.5rem, 2.2vw, 2rem);
+
+    --leading-tight: 1.22;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.62;
+
+    /* Spacing Scale (4px base) */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+
+    /* Radii & Elevation */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-pill: 999px;
+
+    --shadow-xs: 0 1px 2px rgb(17 24 32 / 0.04);
+    --shadow-sm: 0 1px 3px rgb(17 24 32 / 0.06), 0 1px 2px rgb(17 24 32 / 0.04);
+    --shadow-md: 0 8px 24px -6px rgb(17 24 32 / 0.09), 0 2px 6px -2px rgb(17 24 32 / 0.04);
+
+    /* Layout */
+    --container-max: 78rem;
+  }
+}
